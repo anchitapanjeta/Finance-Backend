@@ -34,7 +34,9 @@ const login = async(req, res) => {
   if (!user) {
     return res.send("User not found");
   }
-
+  if (user.status === 'inactive') {
+  return res.status(403).json({ message: "User is inactive" });
+  }
   // password check
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) {

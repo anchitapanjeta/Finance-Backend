@@ -20,8 +20,19 @@ const createRecord = async (req, res) => {
 };
 const getRecords = async (req, res) => {
   try {
-    const records = await Record.find({ userId: req.user.userId })
-      .select('-__v');
+    const { type, category } = req.query;
+
+    let filter = { userId: req.user.userId };
+
+    if (type) {
+      filter.type = type;
+    }
+
+    if (category) {
+      filter.category = category;
+    }
+
+    const records = await Record.find(filter).select('-__v');
 
     res.json(records);
   } catch (error) {

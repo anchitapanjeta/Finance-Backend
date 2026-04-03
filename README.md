@@ -11,6 +11,7 @@ A secure backend system for managing personal financial records with authenticat
 * Role-Based Access Control (Viewer, Analyst, Admin)
 * Protected Routes
 * Create, Read, Update, Delete (CRUD) for financial records
+* Filtering support for records (by type and category using query parameters)
 * Dashboard Summary (Income, Expense, Balance)
 * Transaction Properties (Status, Payment Method)
 * Error Handling with try-catch
