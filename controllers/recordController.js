@@ -17,9 +17,14 @@ const createRecord = async (req, res) => {
   res.send("Record created");
 };
 const getRecords = async (req, res) => {
-  const records = await Record.find({ userId: req.user.userId });
+  try {
+    const records = await Record.find({ userId: req.user.userId })
+      .select('-__v');
 
-  res.json(records);
+    res.json(records);
+  } catch (error) {
+    res.status(500).json({ message: "Server error" });
+  }
 };
 const updateRecord = async (req, res) => {
   const { id } = req.params;
@@ -51,4 +56,21 @@ const deleteRecord = async (req, res) => {
 
   res.send("Record deleted");
 };
-module.exports = { createRecord, getRecords, updateRecord, deleteRecord };
+const getSummary = async (req, res) => {
+const records = await Record.find({ userId: req.user.userId.toString() });
+  let income = 0;
+  let expense = 0;
+
+  records.forEach(record => {
+    if (record.type === 'income') {
+      income += record.amount;
+    } else {
+      expense += record.amount;
+    }
+  });
+
+  const balance = income - expense;
+
+  res.json({ income, expense, balance });
+};
+module.exports = { createRecord, getRecords, updateRecord, deleteRecord ,getSummary};
