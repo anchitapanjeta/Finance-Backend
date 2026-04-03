@@ -8,6 +8,7 @@ A secure backend system for managing personal financial records with authenticat
 
 * User Authentication (Register & Login)
 * JWT-based Authorization
+* Role-Based Access Control (Viewer, Analyst, Admin)
 * Protected Routes
 * Create, Read, Update, Delete (CRUD) for financial records
 * Dashboard Summary (Income, Expense, Balance)
@@ -79,7 +80,15 @@ A secure backend system for managing personal financial records with authenticat
 ```
 
 ---
+## 🧠 Assumptions
 
+- Role-based access control implemented with three roles: Viewer, Analyst, Admin
+- JWT used for authentication and secure API access
+- MongoDB used for data persistence
+- Basic input validation added for required fields
+- Only Admin users can create, update, and delete records
+
+---
 ## 👩‍💻 Author
 
 Anchita Panjeta

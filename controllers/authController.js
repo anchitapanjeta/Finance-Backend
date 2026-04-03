@@ -3,7 +3,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const register = async (req, res) => {
   const { name, email, password } = req.body;
-
+  if (!name || !email || !password) {
+  return res.status(400).json({ message: "All fields are required" });
+  }
   const existingUser = await User.findOne({ email });
   if (existingUser) {
     return res.send("User already exists");
@@ -24,7 +26,9 @@ const register = async (req, res) => {
 
 const login = async(req, res) => {
   const { email, password } = req.body;
-
+  if (!email || !password) {
+  return res.status(400).json({ message: "Email and password are required" });
+  }
   // user check
   const user = await User.findOne({ email });
   if (!user) {

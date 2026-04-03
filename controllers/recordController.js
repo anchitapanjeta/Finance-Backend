@@ -2,7 +2,9 @@ const Record = require('../models/Record');
 
 const createRecord = async (req, res) => {
   const { amount, type, category, date, note } = req.body;
-
+  if (!amount || !type || !category) {
+  return res.status(400).json({ message: "Amount, type and category are required" });
+  }
   const record = new Record({
     userId: req.user.userId, // JWT se aayega
     amount,
